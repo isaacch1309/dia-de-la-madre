@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Feliz Día de la Madre!</title>
+  <meta name="description" content="Tarjeta para celebrar el Día de la Madre con una frase bonita." />
+  <style>
+    :root{
+      --bg1:#ff9a9e; /* rosa suave */
+      --bg2:#fad0c4; /* melocotón */
+      --card:#ffffff;
+      --text:#2b2b2b;
+      --accent:#ff4d6d;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+    .card{
+      width:min(900px, 92vw);
+      background:var(--card);
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,.15);
+      overflow:hidden;
+      position:relative;
+      isolation:isolate;
+    }
+    /* Corazones de fondo */
+    .card::before{
+      content:"";
+      position:absolute; inset:-20% -10% auto -10%; height:140%;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,77,109,.12) 0 35%, transparent 36%),
+        radial-gradient(circle at 80% 25%, rgba(255,77,109,.10) 0 28%, transparent 29%),
+        radial-gradient(circle at 30% 75%, rgba(255,77,109,.12) 0 22%, transparent 23%);
+      z-index:-1;
+      filter: blur(2px);
+    }
+    header{
+      padding:32px 28px 8px;
+      text-align:center;
+    }
+    h1{ 
+      margin:0; 
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing:.3px;
+    }
+    .subtitle{
+      margin-top:6px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity:.75;
+    }
+    .art{
+      display:grid; place-items:center;
+      padding: 8px 24px 0;
+    }
+    .heart{
+      width:min(200px, 40vw);
+      aspect-ratio:1/1;
+      display:block;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float{ 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-10px)} }
+
+    .quote{
+      padding: 18px 28px 8px;
+      text-align:center;
+      font-size: clamp(18px, 2.6vw, 24px);
+      line-height:1.35;
+    }
+    .author{
+      text-align:center;
+      font-size:14px; opacity:.7; margin: 2px 0 10px;
+    }
+
+    .actions{ display:flex; gap:12px; justify-content:center; padding: 18px 28px 28px; flex-wrap:wrap }
+    button{
+      border:0; border-radius:999px; padding:12px 18px; font-weight:600; cursor:pointer;
+      background:var(--accent); color:#fff; box-shadow:0 6px 16px rgba(255,77,109,.35);
+      transition: transform .06s ease, box-shadow .2s ease;
+    }
+    button.secondary{ background:#ffe3ea; color:#9e2a47; box-shadow:none }
+    button:active{ transform: translateY(1px) }
+
+    footer{ text-align:center; font-size:12px; opacity:.65; padding:0 0 18px }
+
+    /* Modo impresión: convierte en tarjeta vertical limpia */
+    @media print{
+      body{ background:white; padding:0 }
+      .card{ box-shadow:none; border:1px solid #eee; width:100%; border-radius:0 }
+      .actions, footer{ display:none }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="region" aria-label="Tarjeta de felicitación por el Día de la Madre">
+    <header>
+      <h1>¡Feliz Día de la Madre! 💐</h1>
+      <p class="subtitle">Hoy celebramos tu amor, tu fuerza y tu ternura.</p>
+    </header>
+
+    <section class="art" aria-hidden="true">
+      <!-- Corazón en SVG para que no necesite imágenes externas -->
+      <svg class="heart" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 21s-6.716-4.594-9.293-7.172C.741 11.862.5 9.2 2.05 7.293 3.6 5.385 6.4 5.07 8.293 6.621L12 10l3.707-3.379c1.893-1.551 4.693-1.236 6.243.672 1.55 1.907 1.309 4.569-.657 6.535C18.716 16.406 12 21 12 21z" fill="currentColor"/>
+      </svg>
+    </section>
+
+    <section class="quote" id="quote" aria-live="polite">
+      <q>Madre: tu amor es la melodía que le da ritmo a mi vida. Gracias por ser mi casa.</q>
+    </section>
+    <p class="author" id="author">— Con todo mi cariño 💖</p>
+
+    <div class="actions">
+      <button id="change">Cambiar frase</button>
+      <button class="secondary" id="print">Imprimir o guardar en PDF</button>
+    </div>
+
+    <footer>
+      Hecho con amor para todas las mamás ✨
+    </footer>
+  </main>
+
+  <script>
+    // Frases bonitas para alternar
+    const quotes = [
+      { text: 'Madre: tu amor es la melodía que le da ritmo a mi vida. Gracias por ser mi casa.', author: '— Con todo mi cariño 💖' },
+      { text: 'De tu mano aprendí que el amor no se mide: se siente. Gracias, mamá.', author: '— Te amo, mamá' },
+      { text: 'Tu abrazo cabe en cualquier problema y lo vuelve pequeño.', author: '— Gracias por tanto' },
+      { text: 'Mamá, eres la luz que enciende mis días y el refugio de mis noches.', author: '— Siempre contigo' },
+      { text: 'Si el amor tuviera un nombre, se llamaría “mamá”.', author: '— Feliz día' }
+    ];
+    const quoteEl = document.getElementById('quote');
+    const authorEl = document.getElementById('author');
+    const changeBtn = document.getElementById('change');
+    const printBtn = document.getElementById('print');
+
+    let idx = 0;
+    changeBtn.addEventListener('click', () => {
+      idx = (idx + 1) % quotes.length;
+      quoteEl.innerHTML = `<q>${quotes[idx].text}</q>`;
+      authorEl.textContent = quotes[idx].author;
+    });
+
+    printBtn.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
